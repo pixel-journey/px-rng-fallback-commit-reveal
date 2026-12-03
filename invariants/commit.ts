@@ -144,3 +144,14 @@ export function coinFromSecret(secretHex: string): "player" | "house" {
   const byte = parseInt(h.slice(0, 2), 16);
   return byte % 2 === 0 ? "player" : "house";
 }
+
+/**
+ * Seconds until slashTimeout becomes eligible while committed.
+ * 0 when already eligible. Null when not in committed phase.
+ */
+export function secondsUntilSlash(round: Round, nowTs: number): number | null {
+  if (round.phase !== "committed") return null;
+  if (!Number.isInteger(nowTs) || nowTs < 0) throw new Error("bad nowTs");
+  const readyAt = round.commitTs + round.timeoutSec;
+  return nowTs >= readyAt ? 0 : readyAt - nowTs;
+}
