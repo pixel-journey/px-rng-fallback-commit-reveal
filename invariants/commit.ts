@@ -155,3 +155,8 @@ export function secondsUntilSlash(round: Round, nowTs: number): number | null {
   const readyAt = round.commitTs + round.timeoutSec;
   return nowTs >= readyAt ? 0 : readyAt - nowTs;
 }
+
+/** True when the house was slashed for withholding the reveal. */
+export function isSlashed(round: Round): boolean {
+  return round.phase === "slashed";
+}
