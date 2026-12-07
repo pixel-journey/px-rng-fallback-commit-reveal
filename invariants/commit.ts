@@ -180,3 +180,8 @@ export function isPaid(round: Round): boolean {
 export function isOpen(round: Round): boolean {
   return round.phase === "open";
 }
+
+/** True when the round is paid or slashed (no further phase work). */
+export function isTerminal(round: Round): boolean {
+  return round.phase === "paid" || round.phase === "slashed";
+}
