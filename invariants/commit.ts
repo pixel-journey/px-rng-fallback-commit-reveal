@@ -160,3 +160,8 @@ export function secondsUntilSlash(round: Round, nowTs: number): number | null {
 export function isSlashed(round: Round): boolean {
   return round.phase === "slashed";
 }
+
+/** True while waiting for house reveal (committed phase). */
+export function isCommitted(round: Round): boolean {
+  return round.phase === "committed";
+}
