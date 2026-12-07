@@ -166,6 +166,11 @@ export function isCommitted(round: Round): boolean {
   return round.phase === "committed";
 }
 
+/** True after a matching reveal, before settleReveal. */
+export function isRevealed(round: Round): boolean {
+  return round.phase === "revealed";
+}
+
 /** True after settleReveal pays the house. */
 export function isPaid(round: Round): boolean {
   return round.phase === "paid";
