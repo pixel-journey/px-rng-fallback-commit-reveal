@@ -175,3 +175,8 @@ export function isRevealed(round: Round): boolean {
 export function isPaid(round: Round): boolean {
   return round.phase === "paid";
 }
+
+/** True before the house posts a commit hash. */
+export function isOpen(round: Round): boolean {
+  return round.phase === "open";
+}
