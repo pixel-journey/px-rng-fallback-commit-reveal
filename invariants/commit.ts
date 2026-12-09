@@ -185,3 +185,8 @@ export function isOpen(round: Round): boolean {
 export function isTerminal(round: Round): boolean {
   return round.phase === "paid" || round.phase === "slashed";
 }
+
+/** True when slashTimeout would succeed at nowTs (committed and past timeout). */
+export function isSlashReady(round: Round, nowTs: number): boolean {
+  return secondsUntilSlash(round, nowTs) === 0;
+}
