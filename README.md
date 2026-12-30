@@ -2,6 +2,8 @@
 
 Educational open → commit → reveal or slash-to-player. Prefer orng.wax when available.
 
+A timeout of `59` seconds is refused. `60` is the shortest, and `604800` is the longest. The coin reads the first byte only: `00` followed by `ff` bytes is the player, and `01` followed by `00` bytes is the house. [FIFTY-NINE.md](FIFTY-NINE.md).
+
 | Doc | Role |
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Lifecycle |
